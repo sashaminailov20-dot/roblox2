@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>roblox2</title>
+</head>
+<body style="font-family:sans-serif; text-align:center;">
+
+<div id="register">
+    <h1>Регистрация</h1>
+
+    <input id="login" placeholder="Логин"><br><br>
+    <input id="password" type="password" placeholder="Пароль"><br><br>
+
+    <button onclick="register()">Зарегистрироваться</button>
+</div>
+
+<div id="game" style="display:none;">
+    <h1>ROBLOX 2 😎</h1>
+    <p id="welcome"></p>
+
+    <button onclick="jump()">ПРЫЖОК</button>
+</div>
+
+<script>
+function register() {
+    let login = document.getElementById("login").value;
+    let password = document.getElementById("password").value;
+
+    if (login === "" || password === "") {
+        alert("Заполни всё!");
+        return;
+    }
+
+    // сохраняем (локально в браузере)
+    localStorage.setItem("login", login);
+    localStorage.setItem("password", password);
+
+    startGame();
+}
+
+function startGame() {
+    let login = localStorage.getItem("login");
+
+    document.getElementById("register").style.display = "none";
+    document.getElementById("game").style.display = "block";
+
+    document.getElementById("welcome").innerText = "Привет, " + login + "!";
+}
+
+function jump() {
+    alert("Ты прыгнул!");
+}
+
+// автологин если уже зарегистрирован
+if (localStorage.getItem("login")) {
+    startGame();
+}
+</script>
+
+</body>
+</html>
